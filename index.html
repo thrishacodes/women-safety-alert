@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeHer | Women Safety</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f8f5fc;
+  color: #29213a;
+}
+
+header {
+  background: #4b2168;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 28px;
+}
+
+header p {
+  margin-top: 8px;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 25px;
+}
+
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 24px;
+  margin: 20px 0;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.sos-section {
+  text-align: center;
+  padding: 35px 20px;
+}
+
+.sos-button {
+  background: #e63946;
+  color: white;
+  border: none;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  font-size: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 8px 25px #e6394650;
+  margin: 25px;
+}
+
+.sos-button:hover {
+  transform: scale(1.04);
+}
+
+h2 {
+  margin-bottom: 15px;
+  color: #4b2168;
+}
+
+p {
+  line-height: 1.6;
+}
+
+.contact-list {
+  margin-top: 12px;
+  line-height: 2;
+}
+
+button.normal {
+  background: #4b2168;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 9px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🛡️ SafeHer</h1>
+  <p>Women Safety & Emergency Alert System</p>
+</header>
+
+<div class="container">
+
+  <div class="card sos-section">
+    <h2>Emergency Assistance</h2>
+    <p>Use the demo SOS button below to view the alert interface.</p>
+
+    <button class="sos-button" onclick="showAlert()">
+      SOS
+    </button>
+
+    <p>Emergency Alert Demo</p>
+  </div>
+
+  <div class="card">
+    <h2>📍 Location</h2>
+    <p id="locationStatus">
+      Location sharing is currently inactive.
+    </p>
+
+    <button class="normal" onclick="getLocation()">
+      Show My Location
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>📞 Emergency Numbers</h2>
+    <div class="contact-list">
+      <p>Emergency Response: 112</p>
+      <p>Women Helpline: 181 (availability may vary)</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>👥 Emergency Contacts</h2>
+    <p>Add your trusted contacts in a future version.</p>
+  </div>
+
+  <div class="card">
+    <h2>🚔 Nearby Police Stations</h2>
+    <p>Find police stations using a map service.</p>
+
+    <button class="normal"
+      onclick="window.open('https://www.google.com/maps/search/police+station','_blank')">
+      Find Police Stations
+    </button>
+  </div>
+
+</div>
+
+<footer>
+  <p>SafeHer | Women Safety Project</p>
+  <p>Technology for a safer tomorrow.</p>
+</footer>
+
+<script>
+
+function showAlert() {
+  alert("This is a demo SOS button. No emergency message has been sent.");
+}
+
+function getLocation() {
+  const status = document.getElementById("locationStatus");
+
+  if (!navigator.geolocation) {
+    status.innerText = "Location is not supported by this browser.";
+    return;
+  }
+
+  status.innerText = "Requesting location permission...";
+
+  navigator.geolocation.getCurrentPosition(
+    function(position) {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      status.innerHTML =
+        "Location retrieved for this demo.<br>" +
+        "Latitude: " + lat + "<br>" +
+        "Longitude: " + lon + "<br>" +
+        '<a target="_blank" href="https://www.google.com/maps?q=' +
+        lat + ',' + lon + '">View on Maps</a>';
+    },
+    function() {
+      status.innerText = "Location permission denied or unavailable.";
+    }
+  );
+}
+
+</script>
+
+</body>
+</html>
