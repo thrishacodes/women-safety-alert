@@ -1,0 +1,134 @@
+
+/* 1. Reset default spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 2. Main website design */
+body {
+  font-family: Arial, sans-serif;
+  background: #f8f5fc;
+  color: #29213a;
+}
+
+/* 3. Header */
+header {
+  background: #4b2168;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 28px;
+}
+
+header p {
+  margin-top: 8px;
+}
+
+/* 4. Main container */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 25px;
+}
+
+/* 5. Cards */
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 24px;
+  margin: 20px 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* 6. SOS section */
+.sos-section {
+  text-align: center;
+  padding: 35px 20px;
+}
+
+/* 7. SOS button */
+.sos-button {
+  background: #e63946;
+  color: white;
+  border: none;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  font-size: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 8px 25px #e6394650;
+  margin: 25px;
+  transition: 0.3s;
+}
+
+.sos-button:hover {
+  transform: scale(1.04);
+}
+
+/* 8. Headings */
+h2 {
+  margin-bottom: 15px;
+  color: #4b2168;
+}
+
+/* 9. Paragraphs */
+p {
+  line-height: 1.6;
+}
+
+/* 10. Emergency contact list */
+.contact-list {
+  margin-top: 12px;
+  line-height: 2;
+}
+
+/* 11. Normal buttons */
+button.normal {
+  background: #4b2168;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 9px;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: 0.3s;
+}
+
+button.normal:hover {
+  background: #6b3689;
+}
+
+/* 12. Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+}
+
+/* 13. Mobile responsive design */
+@media (max-width: 600px) {
+
+  header h1 {
+    font-size: 23px;
+  }
+
+  .container {
+    padding: 12px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .sos-button {
+    width: 140px;
+    height: 140px;
+    font-size: 26px;
+  }
+}
